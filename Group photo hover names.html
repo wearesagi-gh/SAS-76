@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Group Photo with Popups</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f4f4f4;
+    font-family: Arial, sans-serif;
+  }
+
+  .photo-container {
+    position: relative;
+    display: inline-block;
+  }
+
+  .photo-container img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .hotspot {
+    position: absolute;
+    width: 30px;   /* adjust as needed for each face */
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: rgba(0,0,0,0);
+  }
+
+  #tooltip {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  /* Popup styles */
+  .popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    padding: 20px;
+    width: 280px;
+    text-align: center;
+    display: none;
+    z-index: 10;
+  }
+
+  .popup img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+  }
+
+  .popup h3 {
+    margin: 8px 0;
+  }
+
+  .popup p {
+    font-size: 14px;
+    color: #555;
+  }
+
+  .popup button {
+    margin-top: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .popup button:hover {
+    background: #0056b3;
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 5;
+  }
+</style>
+</head>
+<body>
+
+<div class="photo-container">
+  <img src="10th_Full_Group_Photo.jpg" alt="Group Photo">
+
+  <!-- Example hotspots -->
+  <div class="hotspot" 
+       style="left:18.80%; top:68.00%;" 
+       data-name="Peri Srinivas" 
+       data-photo="peri.jpg"
+       data-info="Working in Financial sector, New Jersey, USA."></div>
+
+  <div class="hotspot" 
+       style="left:21.56%; top:68.00%;" 
+       data-name="K Krishna Murthy" 
+       data-photo="KKM.jpg"
+       data-info="Living in Tirupati"></div>
+
+  <div class="hotspot" 
+       style="top: 48%; left: 70%;" 
+       data-name="Meena" 
+       data-photo="meena.jpg"
+       data-info="Graphic Designer, creative thinker and foodie."></div>
+</div>
+
+<!-- Tooltip that follows cursor -->
+<div id="tooltip"></div>
+
+<!-- Popup Modal -->
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+  <img id="popupPhoto" src="" alt="">
+  <h3 id="popupName"></h3>
+  <p id="popupInfo"></p>
+  <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+  const tooltip = document.getElementById('tooltip');
+  const hotspots = document.querySelectorAll('.hotspot');
+  const popup = document.getElementById('popup');
+  const overlay = document.getElementById('overlay');
+
+  const popupName = document.getElementById('popupName');
+  const popupPhoto = document.getElementById('popupPhoto');
+  const popupInfo = document.getElementById('popupInfo');
+
+  hotspots.forEach(spot => {
+    spot.addEventListener('mousemove', (e) => {
+      tooltip.textContent = spot.dataset.name;
+      tooltip.style.left = e.pageX + 12 + 'px';
+      tooltip.style.top = e.pageY - 20 + 'px';
+      tooltip.style.opacity = 1;
+    });
+
+    spot.addEventListener('mouseleave', () => {
+      tooltip.style.opacity = 0;
+    });
+
+    spot.addEventListener('click', () => {
+      popupName.textContent = spot.dataset.name;
+      popupPhoto.src = spot.dataset.photo;
+      popupInfo.textContent = spot.dataset.info;
+      popup.style.display = 'block';
+      overlay.style.display = 'block';
+    });
+  });
+
+  function closePopup() {
+    popup.style.display = 'none';
+    overlay.style.display = 'none';
+  }
+
+  overlay.addEventListener('click', closePopup);
+</script>
+
+</body>
+</html>
